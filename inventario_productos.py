@@ -81,3 +81,35 @@ def eliminar_producto(codigo):
 print("======================================================================")
 eliminar_producto("PDCT01")
 print(inventario)
+
+
+
+# Definimos la función para realizar ventas
+def realizar_venta(codigo, cantidad):
+    if codigo in inventario:
+        if inventario[codigo]["cantidad"] >= cantidad:
+            inventario[codigo]["cantidad"] = inventario[codigo]["cantidad"] - cantidad
+            print("Venta realizada correctamente")
+        else:
+            print("No hay suficiente cantidad en inventario")
+    else:
+        print("El producto no existe")
+
+
+
+
+# Definimos la función para imprimir todo el inventario disponible
+def imprimir_inventario():
+    for codigo, producto in inventario.items():
+        print("Código:", codigo)
+        print("Nombre:", producto["nombre"])
+        print("Precio:", producto["precio"])
+        print("Cantidad:", producto["cantidad"])
+        print("-----------------------------")
+
+
+#Probamos estas ultimas 2 funciones
+print("======================================================================")
+if __name__ == "__main__":
+    realizar_venta("PDCT02", 2)
+    imprimir_inventario()
